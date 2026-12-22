@@ -74,7 +74,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
           {t('OpenAI-compatible')}
         </p>
         <p className='mt-5 max-w-xl text-4xl leading-[1.1] font-bold tracking-tight text-balance xl:text-5xl'>
-          <span className='bg-[linear-gradient(100deg,var(--foreground),oklch(0.82_0.1_285)_45%,oklch(0.82_0.13_210))] bg-clip-text text-transparent'>
+          <span className='bg-[linear-gradient(100deg,var(--foreground),oklch(0.5_0.2_285)_45%,oklch(0.52_0.11_230))] bg-clip-text text-transparent dark:bg-[linear-gradient(100deg,var(--foreground),oklch(0.82_0.1_285)_45%,oklch(0.82_0.13_210))]'>
             {t('One key for every frontier model')}
           </span>
         </p>
