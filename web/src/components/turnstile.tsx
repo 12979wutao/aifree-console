@@ -20,6 +20,7 @@ import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Alert, AlertDescription } from '@/components/ui/alert'
+import { useTheme } from '@/context/theme-provider'
 
 declare global {
   interface Window {
@@ -44,6 +45,7 @@ export function Turnstile({
   className,
 }: TurnstileProps) {
   const { t } = useTranslation()
+  const { resolvedTheme } = useTheme()
   const ref = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
@@ -55,6 +57,7 @@ export function Turnstile({
       try {
         widgetId = window.turnstile.render(ref.current, {
           sitekey: siteKey,
+          theme: resolvedTheme,
           callback: (token: string) => onVerify(token),
           'error-callback': () => onExpire?.(),
           'expired-callback': () => onExpire?.(),
@@ -84,7 +87,7 @@ export function Turnstile({
       script?.removeEventListener('load', render)
       if (widgetId) window.turnstile?.remove(widgetId)
     }
-  }, [siteKey, onVerify, onExpire])
+  }, [siteKey, onVerify, onExpire, resolvedTheme])
 
   if (!siteKey) {
     return (

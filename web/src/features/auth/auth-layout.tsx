@@ -92,7 +92,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
       </aside>
 
       <div className='relative flex items-center px-4 pt-20 pb-8 sm:px-8 lg:pt-8'>
-        <div className='bg-card/70 supports-[backdrop-filter]:bg-card/55 mx-auto flex w-full flex-col justify-center space-y-2 rounded-2xl border p-6 shadow-[0_40px_120px_-40px_oklch(0_0_0/0.7)] backdrop-blur-xl sm:w-[460px] sm:p-8'>
+        <div className='bg-card/70 supports-[backdrop-filter]:bg-card/55 mx-auto flex w-full flex-col justify-center space-y-2 rounded-2xl border p-6 shadow-[0_30px_80px_-40px_oklch(0.45_0.15_285/0.35)] backdrop-blur-xl sm:w-[460px] sm:p-8 dark:shadow-[0_40px_120px_-40px_oklch(0_0_0/0.7)]'>
           {children}
         </div>
         <SourceCodeLink className='absolute right-0 bottom-4 left-0 justify-center' />
