@@ -17,7 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { Gift, ExternalLink, Loader2, Receipt, WalletCards } from 'lucide-react'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 
 import { Alert, AlertDescription } from '@/components/ui/alert'
@@ -52,6 +52,7 @@ import type {
   WaffoPayMethod,
 } from '../types'
 import { CreemProductsSection } from './creem-products-section'
+import { SupportContactCard } from './support-contact-card'
 
 interface RechargeFormCardProps {
   topupInfo: TopupInfo | null
@@ -114,13 +115,15 @@ export function RechargeFormCard({
 }: RechargeFormCardProps) {
   const { t } = useTranslation()
   const [localAmount, setLocalAmount] = useState(topupAmount.toString())
+  const [syncedAmount, setSyncedAmount] = useState(topupAmount)
 
-  useEffect(() => {
+  if (syncedAmount !== topupAmount) {
+    setSyncedAmount(topupAmount)
     // Empty string must survive, otherwise the field can never be cleared
-    setLocalAmount((prev) =>
-      prev === '' && topupAmount === 0 ? prev : topupAmount.toString()
-    )
-  }, [topupAmount])
+    if (localAmount !== '' || topupAmount !== 0) {
+      setLocalAmount(topupAmount.toString())
+    }
+  }
 
   const handleAmountChange = (value: string) => {
     setLocalAmount(value)
@@ -559,6 +562,7 @@ export function RechargeFormCard({
               </a>
             </p>
           )}
+          <SupportContactCard />
         </div>
       ) : (
         <Alert className='border-t'>

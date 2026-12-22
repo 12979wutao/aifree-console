@@ -64,3 +64,18 @@ export const DEFAULT_DISCOUNT_RATE = 1.0
  * Default minimum topup amount
  */
 export const DEFAULT_MIN_TOPUP = 1
+
+/**
+ * Support channels that sell redemption codes.
+ * WhatsApp encodes the phone link rather than the resettable personal QR.
+ */
+export const SUPPORT_CONTACTS = {
+  wechat: {
+    id: 'ifree0608',
+    qrValue: 'https://u.wechat.com/EA0TiowkHVY-CJXd0eF3sMk?s=2',
+  },
+  whatsapp: {
+    phone: '+44 7885 755634',
+    url: 'https://wa.me/447885755634?s=p',
+  },
+} as const

@@ -23,6 +23,8 @@ import { SectionPageLayout } from '@/components/layout'
 import { useStatus } from '@/hooks/use-status'
 import { useSystemConfig } from '@/hooks/use-system-config'
 import { getSelf } from '@/lib/api'
+import { cn } from '@/lib/utils'
+import { useAuthStore } from '@/stores/auth-store'
 
 import { AffiliateRewardsCard } from './components/affiliate-rewards-card'
 import { BillingHistoryDialog } from './components/dialogs/billing-history-dialog'
@@ -73,7 +75,16 @@ export function Wallet(props: WalletProps) {
   const [paymentLoading, setPaymentLoading] = useState<string | null>(null)
   const [confirmDialogOpen, setConfirmDialogOpen] = useState(false)
   const [transferDialogOpen, setTransferDialogOpen] = useState(false)
-  const [billingDialogOpen, setBillingDialogOpen] = useState(false)
+  const [billingDialogOpen, setBillingDialogOpen] = useState(
+    Boolean(props.initialShowHistory)
+  )
+  const [lastShowHistory, setLastShowHistory] = useState(
+    props.initialShowHistory
+  )
+  if (props.initialShowHistory !== lastShowHistory) {
+    setLastShowHistory(props.initialShowHistory)
+    if (props.initialShowHistory) setBillingDialogOpen(true)
+  }
   const [redemptionCode, setRedemptionCode] = useState('')
   const [creemDialogOpen, setCreemDialogOpen] = useState(false)
   const [selectedCreemProduct, setSelectedCreemProduct] =
@@ -110,20 +121,34 @@ export function Wallet(props: WalletProps) {
     useWaffoPancakePayment()
 
   // Fetch and refresh user data
-  const fetchUser = useCallback(async () => {
-    try {
-      setUserLoading(true)
-      const response = await getSelf()
-      if (response.success && response.data) {
-        setUser(response.data as UserWalletData)
-      }
-    } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error('Failed to fetch user data:', error)
-    } finally {
-      setUserLoading(false)
-    }
-  }, [])
+  const fetchUser = useCallback(
+    () =>
+      getSelf()
+        .then((response) => {
+          if (!response.success || !response.data) return
+
+          const walletUser = response.data as UserWalletData
+          setUser(walletUser)
+
+          // 侧边栏和概览页的余额取自登录信息，这里同步，避免充值后仍显示旧余额
+          const { user: authUser, setUser: setAuthUser } =
+            useAuthStore.getState().auth
+          if (authUser?.id === walletUser.id) {
+            setAuthUser({
+              ...authUser,
+              quota: walletUser.quota,
+              used_quota: walletUser.used_quota,
+              request_count: walletUser.request_count,
+            })
+          }
+        })
+        .catch((error: unknown) => {
+          // eslint-disable-next-line no-console
+          console.error('Failed to fetch user data:', error)
+        })
+        .finally(() => setUserLoading(false)),
+    []
+  )
 
   useEffect(() => {
     fetchUser()
@@ -131,7 +156,6 @@ export function Wallet(props: WalletProps) {
 
   useEffect(() => {
     if (props.initialShowHistory) {
-      setBillingDialogOpen(true)
       window.history.replaceState({}, '', window.location.pathname)
     }
   }, [props.initialShowHistory])
@@ -287,17 +311,18 @@ export function Wallet(props: WalletProps) {
       <SectionPageLayout>
         <SectionPageLayout.Title>{t('Wallet')}</SectionPageLayout.Title>
         <SectionPageLayout.Content>
-          <div className='mx-auto flex w-full max-w-7xl flex-col gap-4 sm:gap-5'>
+          <div className='mx-auto flex w-full max-w-[100rem] flex-col gap-4'>
             <WalletStatsCard user={user} loading={userLoading} />
 
             <div
-              className={
+              className={cn(
+                'grid gap-4 @4xl/content:items-start',
                 showSubscriptionPanel
-                  ? 'grid gap-4 xl:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)] xl:items-start'
-                  : 'grid gap-4'
-              }
+                  ? '@4xl/content:grid-cols-[minmax(0,1.05fr)_minmax(20rem,0.95fr)]'
+                  : '@4xl/content:grid-cols-[minmax(0,1.8fr)_minmax(20rem,1fr)]'
+              )}
             >
-              <div id='wallet-add-funds' className='scroll-mt-4'>
+              <div id='wallet-add-funds' className='min-w-0 scroll-mt-4'>
                 <RechargeFormCard
                   topupInfo={topupInfo}
                   presetAmounts={presetAmounts}
@@ -331,23 +356,25 @@ export function Wallet(props: WalletProps) {
                 />
               </div>
 
-              <SubscriptionPlansCard
-                topupInfo={topupInfo}
-                onAvailabilityChange={handleSubscriptionAvailabilityChange}
-                userQuota={user?.quota}
-                onPurchaseSuccess={fetchUser}
-              />
-            </div>
+              <div className='flex min-w-0 flex-col gap-4'>
+                <SubscriptionPlansCard
+                  topupInfo={topupInfo}
+                  onAvailabilityChange={handleSubscriptionAvailabilityChange}
+                  userQuota={user?.quota}
+                  onPurchaseSuccess={fetchUser}
+                />
 
-            <AffiliateRewardsCard
-              user={user}
-              affiliateLink={affiliateLink}
-              onTransfer={() => setTransferDialogOpen(true)}
-              complianceConfirmed={
-                topupInfo?.payment_compliance_confirmed !== false
-              }
-              loading={affiliateLoading}
-            />
+                <AffiliateRewardsCard
+                  user={user}
+                  affiliateLink={affiliateLink}
+                  onTransfer={() => setTransferDialogOpen(true)}
+                  complianceConfirmed={
+                    topupInfo?.payment_compliance_confirmed !== false
+                  }
+                  loading={affiliateLoading}
+                />
+              </div>
+            </div>
           </div>
         </SectionPageLayout.Content>
       </SectionPageLayout>

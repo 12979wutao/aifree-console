@@ -113,9 +113,17 @@ export function AppHeader({
 
   return (
     <Header>
-      <div className='@container/system-brand flex min-w-0 flex-1 items-center gap-1'>
-        <SystemBrand variant='inline' />
-        <SystemUpdateAction presentation='version' />
+      <div className='flex min-w-0 flex-1 items-center gap-1'>
+        <div className='min-w-0 md:hidden'>
+          <SystemBrand variant='inline' />
+        </div>
+        {showSearch && (
+          <Search className='hidden md:inline-flex md:w-56 md:flex-none lg:w-72 xl:w-80' />
+        )}
+        {/* 版本号已在品牌区显示，这里固定为窄容器，只留更新图标 */}
+        <div className='@container/system-brand w-8 shrink-0 empty:hidden'>
+          <SystemUpdateAction presentation='version' />
+        </div>
       </div>
 
       {leftContent ? (
@@ -130,7 +138,7 @@ export function AppHeader({
             </div>
           )}
           {showSearch && (
-            <Search className='w-8 flex-none [&>span]:hidden sm:[&>span]:inline' />
+            <Search className='w-8 flex-none md:hidden [&>span]:hidden' />
           )}
           {showNotifications && (
             <NotificationPopover

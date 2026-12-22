@@ -45,7 +45,12 @@ const StatusDot = memo(function StatusDot(props: { status: number }) {
   return <span className={cn('inline-block size-2 rounded-full', color)} />
 })
 
-export function UptimePanel() {
+interface UptimePanelProps {
+  /** 没有监控数据（含首次加载中）时不渲染 */
+  hideWhenEmpty?: boolean
+}
+
+export function UptimePanel(props: UptimePanelProps) {
   const { t } = useTranslation()
   const [groups, setGroups] = useState<UptimeGroupResult[]>([])
   const [loading, setLoading] = useState(true)
@@ -94,6 +99,8 @@ export function UptimePanel() {
       })
   }
 
+  if (props.hideWhenEmpty && !groups.length) return null
+
   return (
     <PanelWrapper
       title={
@@ -125,7 +132,7 @@ export function UptimePanel() {
         </Button>
       }
     >
-      <ScrollArea className='h-80'>
+      <ScrollArea className='[&_[data-slot=scroll-area-viewport]]:max-h-80'>
         <div>
           {groups.map((group, groupIdx) => (
             <div key={group.categoryName}>

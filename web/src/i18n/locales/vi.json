@@ -7833,6 +7833,23 @@
     "Zhipu": "Zhipu",
     "Zhipu GLM": "Zhipu GLM",
     "Zhipu V4": "Zhipu V4",
-    "Zoom": "Zoom"
+    "Zoom": "Zoom",
+    "OpenAI-compatible": "Tương thích OpenAI",
+    "One key for every frontier model": "Một khóa cho mọi mô hình hàng đầu",
+    "One OpenAI-compatible API for Claude, GPT and Gemini": "Một API tương thích OpenAI cho Claude, GPT và Gemini",
+    "Automatic failover across multiple upstream channels": "Tự động chuyển đổi giữa nhiều kênh thượng nguồn",
+    "Per-key quotas, expiry and model limits": "Hạn mức, thời hạn và mô hình cho từng khóa",
+    "Pay as you go with detailed usage logs": "Trả theo mức dùng, nhật ký chi tiết từng lần gọi",
+    "Welcome back, {{name}}": "Chào mừng trở lại, {{name}}",
+    "Quick connect": "Kết nối nhanh",
+    "Last 24 hours": "24 giờ qua",
+    "Get a redemption code": "Nhận mã đổi thưởng",
+    "Scan a QR code to message us. We will send you a code to redeem here.": "Quét mã QR để nhắn tin cho chúng tôi. Chúng tôi sẽ gửi mã để bạn đổi tại đây.",
+    "WeChat QR code": "Mã QR WeChat",
+    "WhatsApp QR code": "Mã QR WhatsApp",
+    "Copy WeChat ID": "Sao chép ID WeChat",
+    "Copy ID": "Sao chép ID",
+    "Open chat": "Mở cuộc trò chuyện",
+    "Source code (AGPL-3.0)": "Mã nguồn (AGPL-3.0)"
   }
 }

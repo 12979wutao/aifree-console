@@ -69,15 +69,16 @@ export function ConsumptionDistributionChart(
   const [chartType, setChartType] = useState<ConsumptionDistributionChartType>(
     props.defaultChartType ?? 'bar'
   )
+  const [lastDefaultType, setLastDefaultType] = useState(props.defaultChartType)
+  if (props.defaultChartType !== lastDefaultType) {
+    setLastDefaultType(props.defaultChartType)
+    if (props.defaultChartType) setChartType(props.defaultChartType)
+  }
   const [themeReady, setThemeReady] = useState(false)
   const themeManagerRef = useRef<
     (typeof import('@visactor/vchart'))['ThemeManager'] | null
   >(null)
   const timeGranularity = props.timeGranularity ?? DEFAULT_TIME_GRANULARITY
-
-  useEffect(() => {
-    if (props.defaultChartType) setChartType(props.defaultChartType)
-  }, [props.defaultChartType])
 
   useEffect(() => {
     const updateTheme = async () => {
@@ -120,7 +121,7 @@ export function ConsumptionDistributionChart(
   ].join('-')
 
   return (
-    <div className='overflow-hidden rounded-lg border'>
+    <div className='bg-card h-full overflow-hidden rounded-2xl border'>
       <div className='flex w-full flex-col gap-1.5 border-b px-3 py-2 sm:gap-3 sm:px-5 sm:py-3 lg:flex-row lg:items-center lg:justify-between'>
         <div className='flex items-center gap-2'>
           <IconBadge tone='success' size='sm'>

@@ -7833,6 +7833,23 @@
     "Zhipu": "Zhipu",
     "Zhipu GLM": "Zhipu GLM",
     "Zhipu V4": "Zhipu V4",
-    "Zoom": "Zoom"
+    "Zoom": "Zoom",
+    "OpenAI-compatible": "Совместимо с OpenAI",
+    "One key for every frontier model": "Один ключ для всех передовых моделей",
+    "One OpenAI-compatible API for Claude, GPT and Gemini": "Единый OpenAI-совместимый API для Claude, GPT и Gemini",
+    "Automatic failover across multiple upstream channels": "Автоматическое переключение между несколькими каналами",
+    "Per-key quotas, expiry and model limits": "Квоты, срок действия и модели для каждого ключа",
+    "Pay as you go with detailed usage logs": "Оплата по факту с подробными журналами",
+    "Welcome back, {{name}}": "С возвращением, {{name}}",
+    "Quick connect": "Быстрое подключение",
+    "Last 24 hours": "Последние 24 часа",
+    "Get a redemption code": "Получить код активации",
+    "Scan a QR code to message us. We will send you a code to redeem here.": "Отсканируйте QR-код, чтобы написать нам. Мы пришлём код, который можно активировать здесь.",
+    "WeChat QR code": "QR-код WeChat",
+    "WhatsApp QR code": "QR-код WhatsApp",
+    "Copy WeChat ID": "Скопировать WeChat ID",
+    "Copy ID": "Скопировать ID",
+    "Open chat": "Открыть чат",
+    "Source code (AGPL-3.0)": "Исходный код (AGPL-3.0)"
   }
 }

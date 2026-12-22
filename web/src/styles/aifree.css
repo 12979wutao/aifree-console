@@ -1,0 +1,135 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+
+/* Aifree 控制台外观：光晕、网格、重点数字和侧边栏选中态。
+ * 颜色全部取自主题变量，切换配色预设或浅色模式时会一起变化。 */
+@layer components {
+  /* 内容区顶部的光晕，固定在滚动区域后面 */
+  .aifree-canvas::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 26rem;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        46rem 20rem at 12% -30%,
+        color-mix(
+          in oklab,
+          var(--overview-accent-1) var(--aurora-strength),
+          transparent
+        ),
+        transparent 70%
+      ),
+      radial-gradient(
+        38rem 18rem at 82% -34%,
+        color-mix(
+          in oklab,
+          var(--overview-accent-2) var(--aurora-strength),
+          transparent
+        ),
+        transparent 70%
+      );
+  }
+
+  /* 重点卡片：双色光晕加细网格 */
+  .aifree-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: var(--card);
+  }
+
+  .aifree-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(
+        32rem 18rem at 0% 0%,
+        color-mix(
+          in oklab,
+          var(--overview-accent-1) calc(var(--aurora-strength) * 1.3),
+          transparent
+        ),
+        transparent 72%
+      ),
+      radial-gradient(
+        28rem 16rem at 100% 110%,
+        color-mix(
+          in oklab,
+          var(--overview-accent-2) var(--aurora-strength),
+          transparent
+        ),
+        transparent 72%
+      );
+  }
+
+  .aifree-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(
+        color-mix(in oklab, var(--foreground) 6%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        color-mix(in oklab, var(--foreground) 6%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 2.5rem 2.5rem;
+    mask-image: radial-gradient(
+      ellipse 70% 90% at 90% 0%,
+      black,
+      transparent 75%
+    );
+  }
+
+  /* 重点数字：从正文色过渡到强调色 */
+  .aifree-figure {
+    color: transparent;
+    background-image: linear-gradient(
+      100deg,
+      var(--foreground) 35%,
+      color-mix(in oklab, var(--overview-accent-1) 65%, var(--foreground))
+    );
+    background-clip: text;
+  }
+
+  /* 侧边栏选中项：渐变底和左侧亮条 */
+  [data-slot='sidebar-menu-button'][data-active]:not([data-size='lg']) {
+    background-image: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--sidebar-primary) 24%, transparent),
+      color-mix(in oklab, var(--sidebar-primary) 5%, transparent)
+    );
+    box-shadow: inset 2px 0 0 var(--sidebar-primary);
+  }
+}
+
+@media (forced-colors: active) {
+  .aifree-figure {
+    color: CanvasText;
+    background-image: none;
+  }
+}

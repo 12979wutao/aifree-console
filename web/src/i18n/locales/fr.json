@@ -7833,6 +7833,23 @@
     "Zhipu": "Zhipu",
     "Zhipu GLM": "Zhipu GLM",
     "Zhipu V4": "Zhipu V4",
-    "Zoom": "Zoom"
+    "Zoom": "Zoom",
+    "OpenAI-compatible": "Compatible OpenAI",
+    "One key for every frontier model": "Une seule clé pour tous les modèles de pointe",
+    "One OpenAI-compatible API for Claude, GPT and Gemini": "Une API compatible OpenAI pour Claude, GPT et Gemini",
+    "Automatic failover across multiple upstream channels": "Basculement automatique entre plusieurs canaux amont",
+    "Per-key quotas, expiry and model limits": "Quotas, expiration et modèles autorisés par clé",
+    "Pay as you go with detailed usage logs": "Paiement à l'usage avec journaux détaillés",
+    "Welcome back, {{name}}": "Bon retour, {{name}}",
+    "Quick connect": "Connexion rapide",
+    "Last 24 hours": "Dernières 24 heures",
+    "Get a redemption code": "Obtenir un code d'échange",
+    "Scan a QR code to message us. We will send you a code to redeem here.": "Scannez un QR code pour nous écrire. Nous vous enverrons un code à utiliser ici.",
+    "WeChat QR code": "QR code WeChat",
+    "WhatsApp QR code": "QR code WhatsApp",
+    "Copy WeChat ID": "Copier l'identifiant WeChat",
+    "Copy ID": "Copier l'identifiant",
+    "Open chat": "Ouvrir la discussion",
+    "Source code (AGPL-3.0)": "Code source (AGPL-3.0)"
   }
 }

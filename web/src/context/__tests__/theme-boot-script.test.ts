@@ -76,12 +76,22 @@ describe('index.html theme boot script', () => {
     expect(document.documentElement).not.toHaveClass('dark')
   })
 
-  it('follows the system dark mode when no preference is saved', () => {
-    mockSystemDarkMode(true)
+  it('uses dark when no preference is saved even if the system is light', () => {
+    mockSystemDarkMode(false)
 
     runBootScript()
 
     expect(document.documentElement).toHaveClass('dark')
+    expect(document.documentElement).not.toHaveClass('light')
+  })
+
+  it('follows the system light mode when the saved preference is system', () => {
+    mockSystemDarkMode(false)
+    localStorage.setItem(THEME_STORAGE_KEYS.mode, 'system')
+
+    runBootScript()
+
+    expect(document.documentElement).toHaveClass('light')
   })
 
   it('follows the system light mode when the saved value is invalid', () => {

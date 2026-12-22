@@ -7833,6 +7833,23 @@
     "Zhipu": "Zhipu",
     "Zhipu GLM": "Zhipu GLM",
     "Zhipu V4": "Zhipu V 4",
-    "Zoom": "ズーム"
+    "Zoom": "ズーム",
+    "OpenAI-compatible": "OpenAI 互換",
+    "One key for every frontier model": "ひとつのキーで最先端モデルすべてへ",
+    "One OpenAI-compatible API for Claude, GPT and Gemini": "Claude・GPT・Gemini をひとつの OpenAI 互換 API で",
+    "Automatic failover across multiple upstream channels": "複数の上流チャネル間で自動フェイルオーバー",
+    "Per-key quotas, expiry and model limits": "キーごとにクォータ・有効期限・利用モデルを設定",
+    "Pay as you go with detailed usage logs": "従量課金、呼び出しごとの詳細ログ",
+    "Welcome back, {{name}}": "おかえりなさい、{{name}}",
+    "Quick connect": "クイック接続",
+    "Last 24 hours": "過去 24 時間",
+    "Get a redemption code": "引き換えコードを入手",
+    "Scan a QR code to message us. We will send you a code to redeem here.": "QRコードを読み取ってご連絡ください。お送りするコードをここで引き換えられます。",
+    "WeChat QR code": "WeChatのQRコード",
+    "WhatsApp QR code": "WhatsAppのQRコード",
+    "Copy WeChat ID": "WeChat IDをコピー",
+    "Copy ID": "IDをコピー",
+    "Open chat": "チャットを開く",
+    "Source code (AGPL-3.0)": "ソースコード（AGPL-3.0）"
   }
 }

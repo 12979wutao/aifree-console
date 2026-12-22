@@ -20,7 +20,7 @@ import { CommandMenu } from '@/components/command-menu'
 import { AnimatedOutlet } from '@/components/page-transition'
 import { SkipToMain } from '@/components/skip-to-main'
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
-import { LayoutProvider } from '@/context/layout-provider'
+import { LayoutProvider, useLayout } from '@/context/layout-provider'
 import { SearchProvider } from '@/context/search-provider'
 import { getCookie } from '@/lib/cookies'
 import { cn } from '@/lib/utils'
@@ -33,6 +33,29 @@ type AuthenticatedLayoutProps = {
   children?: React.ReactNode
 }
 
+/** 整屏高的侧边栏在左，顶栏和页面内容在右侧同一列。 */
+function ConsoleFrame(props: AuthenticatedLayoutProps) {
+  const { variant } = useLayout()
+
+  return (
+    <div
+      className={cn(
+        'aifree-canvas bg-background relative flex h-svh min-w-0 flex-1 flex-col overflow-hidden',
+        variant === 'inset' &&
+          'md:my-2 md:mr-2 md:h-[calc(100svh-1rem)] md:rounded-xl md:border'
+      )}
+    >
+      <AppHeader />
+      <SidebarInset
+        id='content'
+        className='@container/content min-h-0 overflow-hidden bg-transparent'
+      >
+        {props.children ?? <AnimatedOutlet />}
+      </SidebarInset>
+    </div>
+  )
+}
+
 export function AuthenticatedLayout(props: AuthenticatedLayoutProps) {
   const defaultOpen = getCookie('sidebar_state') !== 'false'
   const signedIn = useAuthStore((s) => !!s.auth.user)
@@ -42,23 +65,10 @@ export function AuthenticatedLayout(props: AuthenticatedLayoutProps) {
   return (
     <LayoutProvider>
       <SearchProvider>
-        <SidebarProvider defaultOpen={defaultOpen} className='flex-col'>
+        <SidebarProvider defaultOpen={defaultOpen}>
           <SkipToMain />
-          <AppHeader />
-          <div className='flex min-h-0 w-full flex-1'>
-            <AppSidebar />
-            <SidebarInset
-              id='content'
-              className={cn(
-                '@container/content',
-                'h-[calc(100svh-var(--app-header-height,0px))]',
-                'min-h-0 overflow-hidden',
-                'peer-data-[variant=inset]:h-[calc(100svh-var(--app-header-height,0px)-(var(--spacing)*4))]'
-              )}
-            >
-              {props.children ?? <AnimatedOutlet />}
-            </SidebarInset>
-          </div>
+          <AppSidebar />
+          <ConsoleFrame>{props.children}</ConsoleFrame>
         </SidebarProvider>
         <CommandMenu />
       </SearchProvider>

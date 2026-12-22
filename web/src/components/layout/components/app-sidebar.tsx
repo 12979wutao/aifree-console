@@ -18,13 +18,22 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
-import { Sidebar, SidebarContent, SidebarRail } from '@/components/ui/sidebar'
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarHeader,
+  SidebarRail,
+} from '@/components/ui/sidebar'
 import { useLayout } from '@/context/layout-provider'
 import { useSidebarView } from '@/hooks/use-sidebar-view'
 import { MOTION_TRANSITION, MOTION_VARIANTS } from '@/lib/motion'
 
 import { NavGroup } from './nav-group'
+import { SidebarBalanceCard } from './sidebar-balance-card'
 import { SidebarViewHeader } from './sidebar-view-header'
+import { SourceCodeLink } from './source-code-link'
+import { SystemBrand } from './system-brand'
 
 /**
  * Application sidebar.
@@ -49,7 +58,15 @@ export function AppSidebar() {
   const shouldReduce = useReducedMotion()
 
   return (
-    <Sidebar collapsible={collapsible} variant={variant}>
+    // 侧边栏占满整屏高度，不再给顶栏让位
+    <Sidebar
+      collapsible={collapsible}
+      variant={variant}
+      className='top-0 h-svh'
+    >
+      <SidebarHeader className='h-(--app-header-height) justify-center border-b px-2 py-0'>
+        <SystemBrand />
+      </SidebarHeader>
       {view && <SidebarViewHeader view={view} />}
 
       <SidebarContent className='py-2'>
@@ -70,6 +87,11 @@ export function AppSidebar() {
           </motion.div>
         </AnimatePresence>
       </SidebarContent>
+
+      <SidebarFooter className='group-data-[collapsible=icon]:hidden'>
+        {view ? null : <SidebarBalanceCard />}
+        <SourceCodeLink className='justify-center pb-1' />
+      </SidebarFooter>
 
       <SidebarRail />
     </Sidebar>

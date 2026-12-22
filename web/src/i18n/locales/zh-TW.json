@@ -7833,6 +7833,23 @@
     "Zhipu": "智譜",
     "Zhipu GLM": "智譜GLM",
     "Zhipu V4": "智譜 V4",
-    "Zoom": "縮放"
+    "Zoom": "縮放",
+    "OpenAI-compatible": "OpenAI 相容",
+    "One key for every frontier model": "一個 Key，接入全球頂尖大模型",
+    "One OpenAI-compatible API for Claude, GPT and Gemini": "Claude、GPT、Gemini 統一為一套 OpenAI 相容介面",
+    "Automatic failover across multiple upstream channels": "多個上游渠道，出錯自動切換",
+    "Per-key quotas, expiry and model limits": "每個 Key 可單獨設定額度、有效期和可用模型",
+    "Pay as you go with detailed usage logs": "按量計費，每次呼叫都有明細日誌",
+    "Welcome back, {{name}}": "歡迎回來，{{name}}",
+    "Quick connect": "快速接入",
+    "Last 24 hours": "近 24 小時",
+    "Get a redemption code": "取得兌換碼",
+    "Scan a QR code to message us. We will send you a code to redeem here.": "掃碼聯絡客服購買，收到兌換碼後在這裡兌換。",
+    "WeChat QR code": "微信 QR Code",
+    "WhatsApp QR code": "WhatsApp QR Code",
+    "Copy WeChat ID": "複製微信號",
+    "Copy ID": "複製微信號",
+    "Open chat": "開啟聊天",
+    "Source code (AGPL-3.0)": "開放原始碼（AGPL-3.0）"
   }
 }
