@@ -29,6 +29,7 @@ import { Button } from '@/components/ui/button'
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -116,6 +117,9 @@ export function ForgotPasswordForm({
               <FormControl>
                 <Input placeholder={t('name@example.com')} {...field} />
               </FormControl>
+              <FormDescription>
+                {t("Didn't get the email? Check your spam or junk folder.")}
+              </FormDescription>
               <FormMessage />
             </FormItem>
           )}

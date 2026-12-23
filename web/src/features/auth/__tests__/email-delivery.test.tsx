@@ -227,3 +227,23 @@ it.each([
     )
   }
 )
+
+it.each([
+  { name: 'sign-up', page: SignUp },
+  { name: 'password recovery', page: ForgotPassword },
+])(
+  'shows the spam folder hint on $name before any request, so it reveals nothing about the account',
+  async ({ page }) => {
+    const get = vi.spyOn(api, 'get')
+    await renderAuthPage(page, { email_verification: true })
+    expect(
+      screen.getByRole('textbox', { name: /email/i })
+    ).toHaveAccessibleDescription(/spam or junk folder/)
+    expect(get).not.toHaveBeenCalled()
+  }
+)
+
+it('omits the spam folder hint when registration sends no email', async () => {
+  await renderAuthPage(SignUp, { email_verification: false })
+  expect(screen.queryByText(/spam or junk folder/)).toBeNull()
+})
